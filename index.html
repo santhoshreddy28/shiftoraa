@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shiftwise — fair, AI-planned shifts for student workers</title>
+<meta name="description" content="Shiftwise matches students to hospitality shifts, predicts staffing needs and plans fair schedules around classes and exams.">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#home"><i></i>Shiftwise</a>
+  <nav id="tabs">
+    <a href="#home">Home</a><a href="#planner">Planner</a><a href="#insights">Insights</a><a href="#research">Research</a>
+  </nav>
+  <button id="theme" aria-label="Toggle theme">◐</button>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="home">
+  <div class="hero">
+    <span class="pill">Capstone project · Conceptual framework</span>
+    <h1>Fair shifts for student workers.</h1>
+    <p>Match students to roles, predict how many staff each shift needs, and plan around classes and exams — in one place.</p>
+    <div class="cta"><a class="btn" href="#planner">Open the planner</a><a class="btn ghost" href="#research">Read the research</a></div>
+  </div>
+  <div class="grid4">
+    <div><b>01</b><h3>Match</h3><p>Skills, availability, travel and preferences scored per job.</p></div>
+    <div><b>02</b><h3>Predict</h3><p>Quantile forecasts turn demand into headcount.</p></div>
+    <div><b>03</b><h3>Allocate</h3><p>Shifts assigned within hour caps and rest rules.</p></div>
+    <div><b>04</b><h3>Explain</h3><p>Every assignment is auditable for fairness.</p></div>
+  </div>
+  <div class="band"><div><b id="k-cov">–</b><span>shifts covered</span></div><div><b id="k-fair">–</b><span>fairness gap</span></div><div><b>0</b><span>rule violations</span></div></div>
+  <p class="note center">Live numbers from the simulator on synthetic data.</p>
+</section>
+
+<!-- PLANNER -->
+<section class="view" id="planner">
+  <div class="head"><h2>Weekly planner</h2><p>Adjust the settings. The plan re-solves instantly.</p></div>
+  <div class="layout">
+    <aside class="panel">
+      <label>Students <output id="o-n">16</output><input id="c-n" type="range" min="8" max="24" value="16"></label>
+      <label>Forecast confidence <output id="o-q">80%</output><input id="c-q" type="range" min="50" max="95" value="80"></label>
+      <label>Fairness priority <output id="o-f">Medium</output><input id="c-f" type="range" min="0" max="70" value="20"></label>
+      <label class="row">Exam week <input id="c-exam" type="checkbox"></label>
+      <button class="btn" id="shuffle">New scenario</button>
+      <p class="note">Synthetic data. Heuristic solver, not the paper's integer program.</p>
+    </aside>
+    <div>
+      <div class="kpis" id="kpis"></div>
+      <div class="scroll"><div class="week" id="week"></div></div>
+      <div class="detail" id="detail"><p class="note">Select a shift to see who is assigned and why.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section class="view" id="insights">
+  <div class="head"><h2>Fairness &amp; evidence</h2><p>Who gets hours, and what the model predicts.</p></div>
+  <div class="two">
+    <div class="card"><h3>Hours used vs available</h3><div id="bars"></div></div>
+    <div class="card"><h3>Group parity</h3><div id="groups"></div><p class="note" id="gnote"></p></div>
+  </div>
+  <div class="card"><h3>Hypothesis lab <button class="btn sm" id="runlab">Run 12 scenarios</button></h3><div id="lab" class="labgrid"><p class="note">Tests the paper's H1–H4 on random synthetic weeks.</p></div></div>
+</section>
+
+<!-- RESEARCH -->
+<section class="view" id="research">
+  <div class="head"><h2>Research</h2><p>AI-Enabled Framework for Student Workforce Management in Hospitality · Lovely Professional University</p></div>
+  <div class="prose">
+    <details open><summary>Abstract</summary><p>Hospitality labor demand is volatile and students are limited by timetables, exams and travel. Existing work treats matching, forecasting, scheduling and fairness separately. This paper proposes a conceptual framework with four connected modules — intelligent job matching, predictive staffing, flexible shift allocation, and an explainability and fairness layer — with a compatibility function, an assignment model, a fairness measure and a four-objective optimization. It is not empirically validated; we state testable propositions instead.</p></details>
+    <details><summary>Architecture</summary><img src="assets/fig1-architecture.png" alt="Framework architecture, Fig. 1"></details>
+    <details><summary>Model in brief</summary><ul>
+      <li><b>Match</b> M = w<sub>S</sub>·skill + w<sub>A</sub>·availability + w<sub>L</sub>·location + w<sub>P</sub>·preference, gated by credentials and travel.</li>
+      <li><b>Predict</b> headcount R = ⌈ quantile<sub>q</sub>(demand) / κ ⌉.</li>
+      <li><b>Allocate</b> within availability, rest, daily and weekly hour caps.</li>
+      <li><b>Optimize</b> coverage cost, match quality, fairness dispersion and plan stability, weighted by α.</li></ul></details>
+    <details><summary>Hypotheses</summary><ul>
+      <li><b>H1</b> Quantile headcount reduces understaffed and overstaffed hours versus repeating last week.</li>
+      <li><b>H2</b> Higher fairness weight lowers dispersion at modest coverage cost.</li>
+      <li><b>H3</b> Higher stability weight means fewer plan changes.</li>
+      <li><b>H4</b> Exam-week caps lower hours with limited coverage loss.</li></ul></details>
+    <details><summary>Limitations</summary><p>Conceptual only. The simulator uses synthetic data and a simulated-annealing heuristic. Future work: simulation ablations, an employer pilot, then field validation with privacy and regulatory review (GDPR, EU AI Act).</p></details>
+  </div>
+</section>
+</main>
+<footer>Shiftwise · Capstone project · Conceptual framework, not validated on real data.</footer>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
